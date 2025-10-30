@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💗 Buenos días mi burbujita 💗</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      background: linear-gradient(180deg, #ffe6f1, #fff0f6);
+      min-height: 100vh;
+      overflow-y: auto;
+      padding: 30px;
+      position: relative;
+    }
+
+    .container {
+      background: white;
+      border-radius: 25px;
+      padding: 30px;
+      width: 90%;
+      max-width: 400px;
+      margin: 50px auto;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      animation: aparecer 1.2s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    img {
+      width: 65%;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      margin-bottom: 15px;
+      animation: aparecer 1.5s ease;
+    }
+
+    h2 {
+      color: #ff5ca0;
+      font-size: 22px;
+      margin-bottom: 15px;
+      animation: aparecer 2s ease;
+    }
+
+    p {
+      color: #444;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      animation: aparecer 2.5s ease;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 15px;
+    }
+
+    /* 💗 Lluvia de corazones */
+    .heart {
+      position: fixed;
+      color: #ff5ca0;
+      font-size: 20px;
+      top: -10px;
+      animation: fall 5s linear infinite;
+      z-index: 1;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img src="https://n9.cl/9jm3tn" alt="Mi burbujita">
+    <h2>💗 Buenos días, mi burbujita hermosa 💗</h2>
+    <p>
+      Hoy desperté con una sonrisa solo por pensar en ti,  
+      con el alma llena de luz porque existes en mi vida.  
+      Cada mañana sin ti se siente incompleta,  
+      y cada pensamiento tuyo me llena de calma y ternura. 💞  
+      <br><br>
+      Eres mi razón para creer en la magia,  
+      la melodía que acompaña mis días,  
+      y el abrazo invisible que me protege del mundo.  
+      <br><br>
+      Que este día te abrace suave,  
+      que todo te salga hermoso,  
+      y que recuerdes siempre que alguien,  
+      desde lejos o cerca, te ama infinitamente. 💗  
+    </p>
+
+   <!-- 🎵 Canción desde YouTube (solo sonido, oculto y con retardo de 3s tras clic) -->
+<div id="music"></div>
+
+<script>
+  function iniciarMusica() {
+    setTimeout(() => {
+      const iframe = document.createElement("iframe");
+      iframe.width = "0";
+      iframe.height = "0";
+      iframe.src = "https://www.youtube.com/embed/kPhpHvnnn0Q?autoplay=1&loop=1&playlist=kPhpHvnnn0Q";
+      iframe.frameBorder = "0";
+      iframe.allow = "autoplay";
+      document.getElementById("music").appendChild(iframe);
+    }, 3000); // Espera 3 segundos después del clic
+    document.removeEventListener("click", iniciarMusica);
+  }
+
+  // Inicia cuando el usuario haga clic en cualquier parte de la página
+  document.addEventListener("click", iniciarMusica);
+</script>
+
+
+  <script>
+    // 💗 Lluvia de corazones
+    function crearCorazon() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 10 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(crearCorazon, 300);
+  </script>
+
+</body>
+</html>

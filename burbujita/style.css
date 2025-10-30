@@ -1,0 +1,104 @@
+/* 🌸 Estilo general */
+body {
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  background: linear-gradient(180deg, #fff0f6, #ffe6f1);
+  padding: 50px;
+  transition: background 1s;
+  overflow: hidden; /* evita scroll por corazones */
+}
+
+/* 🌷 Contenedor principal */
+.container {
+  max-width: 400px;
+  margin: auto;
+  background: white;
+  border-radius: 25px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  animation: fadeIn 1.2s ease;
+}
+
+/* 💞 Imagen más pequeña y centrada */
+img {
+  width: 50%;              /* Tamaño de la imagen */
+  max-width: 150px;        /* Límite máximo */
+  height: auto;            /* Mantiene proporción */
+  border-radius: 20px;
+  display: block;
+  margin: 0 auto 20px auto;
+  object-fit: cover;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  animation: aparecer 1s ease;
+  transition: transform 0.3s ease;
+}
+
+/* Efecto al pasar el mouse */
+img:hover {
+  transform: scale(1.05);
+}
+
+/* 💗 Título */
+h2 {
+  color: #ff5ca0;
+  margin: 10px 0;
+  animation: aparecer 1.5s ease;
+}
+
+/* 🎵 Audio */
+audio {
+  margin-top: 20px;
+  width: 100%;
+}
+
+/* 🌺 Botón rosado */
+.boton {
+  margin-top: 25px;
+  padding: 10px 20px;
+  background-color: #ff5ca0;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+
+.boton:hover {
+  transform: scale(1.05);
+  background-color: #ff77b3;
+}
+
+/* 🌈 Animaciones generales */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 💖 Lluvia de corazones */
+.heart {
+  position: fixed;
+  top: -10px;
+  color: #ff5ca0;
+  font-size: 20px;
+  opacity: 0.8;
+  animation: caer 5s linear infinite;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+@keyframes caer {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}

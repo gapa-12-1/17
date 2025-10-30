@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensaje bonito 💌</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <img id="photo" src="" alt="Imagen">
+    <h2 id="message">Cargando mensaje...</h2>
+    <audio id="song" controls autoplay></audio>
+    <button id="nuevo" class="boton">💌 Mostrar otro</button>
+  </div>
+
+  <script src="script.js"></script>
+
+  <!-- 🌸 Script para lluvia de corazones -->
+  <script>
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("heart");
+      corazon.innerHTML = "💖";
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.animationDuration = 3 + Math.random() * 4 + "s";
+      corazon.style.fontSize = 15 + Math.random() * 25 + "px";
+      document.body.appendChild(corazon);
+      setTimeout(() => corazon.remove(), 7000);
+    }
+    setInterval(crearCorazon, 300);
+  </script>
+</body>
+</html>
